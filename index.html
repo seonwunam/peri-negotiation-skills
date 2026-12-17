@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>정산 협상 스킬 14</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
+<style>
+/* Layout: full-bleed slide stage — left: phase/title column, right: parallax icon stage. PERI white space + red focus. */
+:root{
+  --red:#DC0032; --red-dk:#AA0F2D; --red-deep:#82001E; --yellow:#FDC300;
+  --bg:#FFFFFF; --surface:#F4F4F4; --surface-2:#FAFAFA; --line:#E6E6E6; --line-2:#CACACA;
+  --fg:#444444; --fg-strong:#222222; --muted:#8A8A8A;
+  --red-soft:rgba(220,0,50,.08); --red-glow:rgba(220,0,50,.14);
+  --shadow:0 18px 40px -18px rgba(34,34,34,.25);
+  --font:'Roboto','Noto Sans KR',Arial,Helvetica,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#181818; --surface:#232323; --surface-2:#1E1E1E; --line:#333333; --line-2:#4A4A4A;
+  --fg:#D6D6D6; --fg-strong:#F4F4F4; --muted:#9A9A9A; --red:#FF1A4B; --red-dk:#DC0032;
+  --red-soft:rgba(255,26,75,.12); --red-glow:rgba(255,26,75,.22); --shadow:0 18px 40px -18px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#181818; --surface:#232323; --surface-2:#1E1E1E; --line:#333333; --line-2:#4A4A4A;
+  --fg:#D6D6D6; --fg-strong:#F4F4F4; --muted:#9A9A9A; --red:#FF1A4B; --red-dk:#DC0032;
+  --red-soft:rgba(255,26,75,.12); --red-glow:rgba(255,26,75,.22); --shadow:0 18px 40px -18px rgba(0,0,0,.7); color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased;cursor:default}
+*{box-sizing:border-box}
+svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* ---------- chrome ---------- */
+.app{position:relative;height:100%;width:100%;overflow:hidden}
+.grid-bg{position:absolute;inset:-40px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.45;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);will-change:transform}
+.spot{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,var(--red-glow) 0%,transparent 65%);pointer-events:none;transform:translate(-50%,-50%);left:0;top:0;will-change:transform}
+header.top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px max(28px,env(safe-area-inset-right,0px)) 0 max(28px,env(safe-area-inset-left,0px));z-index:20}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{height:30px;width:auto;display:block}
+.logo small{color:var(--muted);font-weight:500;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding-left:14px;border-left:1px solid var(--line-2)}
+.cover-logo{height:56px;width:auto;display:block}
+
+/* player */
+.gate{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .6s,visibility 0s .6s}
+.gate.gone{opacity:0;visibility:hidden}
+.gate-in{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:0 16px}
+.gate-in .cover-logo{height:72px}
+.playbig{width:112px;height:112px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:44px;box-shadow:0 0 0 0 var(--red-glow);animation:pulse 2.4s ease-in-out infinite;transition:transform .3s}
+.playbig:hover{transform:scale(1.08)}
+.playbig:focus-visible{outline:3px solid var(--fg-strong);outline-offset:4px}
+.gate-t{font:900 clamp(26px,3.4vw,40px)/1.15 var(--font);color:var(--fg-strong);letter-spacing:-1px}
+.gate-s{font:400 13px/1.5 var(--font);color:var(--muted);letter-spacing:.5px}
+.ctrl{display:flex;align-items:center;gap:6px}
+.cbtn{width:34px;height:34px;border:1px solid var(--line);background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer;font-size:16px;transition:.2s}
+.cbtn:hover{border-color:var(--red);color:var(--red)}
+.cbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.slidebar{position:absolute;left:0;top:0;height:3px;background:var(--red);width:0;z-index:30}
+.caption{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:25;max-width:min(860px,calc(100% - 32px));font:400 15px/1.6 var(--font);color:var(--fg-strong);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:8px 16px;border-left:3px solid var(--red);text-align:left;word-break:keep-all;transition:opacity .3s}
+.caption:empty{opacity:0}
+.counter{font:500 12px/1 var(--font);letter-spacing:2px;color:var(--muted);font-variant-numeric:tabular-nums}
+.counter b{color:var(--fg-strong);font-weight:700}
+
+.rail{position:absolute;left:max(28px,env(safe-area-inset-left,0px));right:max(28px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));display:flex;gap:18px;z-index:20;align-items:flex-end}
+.phase{flex:var(--n);display:flex;flex-direction:column;gap:8px}
+.phase .lbl{font:600 10px/1 var(--font);letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.phase.cur .lbl{color:var(--red)}
+.ticks{display:flex;gap:4px}
+.tick{flex:1;height:4px;background:var(--line);border:0;padding:0;cursor:pointer;position:relative;transition:background .3s,height .2s}
+.tick:hover{height:8px}
+.tick.done{background:var(--line-2)}
+.tick.on{background:var(--red)}
+.tick:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tick .tip{position:absolute;bottom:16px;left:50%;transform:translate(-50%,6px);white-space:nowrap;font:500 11px/1 var(--font);background:var(--fg-strong);color:var(--bg);padding:6px 9px;opacity:0;pointer-events:none;transition:.2s}
+.tick:hover .tip{opacity:1;transform:translate(-50%,0)}
+
+.navbtn{position:absolute;top:50%;z-index:20;width:46px;height:46px;border:1px solid var(--line);background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer;font-size:20px;transition:.25s;transform:translateY(-50%)}
+.navbtn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.navbtn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.navbtn.prev{left:max(16px,env(safe-area-inset-left,0px))}
+.navbtn.next{right:max(16px,env(safe-area-inset-right,0px))}
+.navbtn[disabled]{opacity:.25;pointer-events:none}
+
+/* ---------- slides ---------- */
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:32px;padding:90px max(96px,env(safe-area-inset-right,0px)) 100px max(96px,env(safe-area-inset-left,0px));opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.bignum{position:absolute;right:4%;bottom:6%;font:900 clamp(160px,30vw,420px)/.8 'Roboto',sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--line);pointer-events:none;letter-spacing:-12px;user-select:none}
+.copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:18px;min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 11px/1 var(--font);letter-spacing:3px;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+h2.t{margin:0;font:900 clamp(34px,4.6vw,64px)/1.08 var(--font);color:var(--fg-strong);letter-spacing:-1.5px;text-wrap:balance;word-break:keep-all}
+h2.t em{font-style:normal;color:var(--red)}
+.en{font:300 15px/1.4 var(--font);color:var(--muted);letter-spacing:.5px}
+.kws{display:flex;flex-wrap:wrap;gap:8px}
+.kw{font:500 13px/1 var(--font);padding:8px 12px;border:1px solid var(--line-2);color:var(--fg);transition:.25s}
+.kw:hover{border-color:var(--red);color:var(--red)}
+.kw.hot{background:var(--red);border-color:var(--red);color:#fff}
+
+.stage{position:relative;z-index:2;height:min(62vh,520px);perspective:1100px;min-width:0}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.L{position:absolute;will-change:transform}
+
+/* entrance */
+.slide .in{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms + 150ms)}
+.slide.on .in{opacity:1;transform:none}
+.slide .pop{opacity:0;transform:scale(.6);transition:opacity .6s,transform .7s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i,0)*110ms + 250ms)}
+.slide.on .pop{opacity:1;transform:none}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--i,0)*120ms + 300ms)}
+.slide.on .draw{stroke-dashoffset:0}
+
+/* generic visual atoms */
+.chip{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--fg);cursor:default}
+.disc{width:84px;height:84px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line-2);display:grid;place-items:center;font-size:34px;color:var(--fg-strong);transition:transform .35s cubic-bezier(.3,1.5,.5,1),background .3s,color .3s,border-color .3s,box-shadow .3s;box-shadow:var(--shadow)}
+.chip:hover .disc,.disc.hot{background:var(--red);color:#fff;border-color:var(--red)}
+.chip:hover .disc{transform:scale(1.12)}
+.cap{font:500 13px/1.2 var(--font);color:var(--fg);text-align:center;white-space:nowrap}
+.cap b{color:var(--red);font-weight:700}
+.big{font:900 clamp(56px,7vw,104px)/1 'Roboto',sans-serif;color:var(--red);letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.mid{font:900 clamp(28px,3.2vw,44px)/1 'Roboto',sans-serif;color:var(--fg-strong);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.unit{font:500 12px/1 var(--font);letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.line-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.line-svg path,.line-svg line,.line-svg circle{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.line-svg .r{stroke:var(--red);stroke-width:2.5}
+.dash{stroke-dasharray:4 6 !important}
+.flow-dash{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--red-glow)}50%{box-shadow:0 0 0 18px transparent}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* cover */
+.cover{grid-template-columns:1fr;text-align:left}
+.cover h1{margin:0;font:900 clamp(48px,8vw,120px)/.98 var(--font);color:var(--fg-strong);letter-spacing:-3px;word-break:keep-all}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .en{font-size:clamp(14px,1.4vw,18px)}
+.flow3{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.flow3 .st{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line-2);font:700 15px/1 var(--font);color:var(--fg-strong);cursor:pointer;background:var(--bg);transition:.25s}
+.flow3 .st:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px)}
+.flow3 .st svg{font-size:20px;color:var(--red)}
+.flow3 .ar{width:28px;height:2px;background:var(--line-2);position:relative}
+.flow3 .ar::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--line-2);border-right:0}
+.cover-art{position:absolute;right:6%;top:50%;width:min(38vw,480px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.hint{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--font);color:var(--muted);letter-spacing:1px}
+.hint kbd{font:500 11px/1 var(--font);border:1px solid var(--line-2);padding:4px 7px;color:var(--fg)}
+
+/* slice bar */
+.slices{display:flex;height:96px;width:100%;transition:gap .5s cubic-bezier(.3,1.4,.5,1);gap:0}
+.slices:hover,.slices.split{gap:18px}
+.slc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;font:700 15px/1.2 var(--font);transition:transform .4s,flex .5s;cursor:default}
+.slc small{display:block;font:500 11px/1 var(--font);letter-spacing:1.5px;opacity:.85;margin-bottom:4px}
+.slc:hover{transform:translateY(-8px)}
+
+/* scale */
+.beam{transform-origin:50% 50%;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+
+/* cards */
+.card{background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px 20px;display:flex;align-items:center;gap:14px;transition:transform .35s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--red)}
+.card .ico{font-size:30px;color:var(--red);flex:none}
+.card .tx{font:700 15px/1.3 var(--font);color:var(--fg-strong);white-space:nowrap}
+.card .tx span{display:block;font:400 12px/1.3 var(--font);color:var(--muted);margin-top:3px}
+
+/* summary */
+.sum{grid-template-columns:1fr;align-content:center}
+.sum-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;width:100%;max-width:1100px}
+.sum-col h3{margin:0 0 14px;font:600 11px/1 var(--font);letter-spacing:3px;color:var(--red);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.sum-col h3::before{content:"";width:18px;height:2px;background:var(--red)}
+.sum-items{display:flex;flex-direction:column;gap:8px}
+.sbtn{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg-strong);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;transition:.25s}
+.sbtn svg{font-size:22px;color:var(--red);flex:none;transition:.25s}
+.sbtn:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateX(6px)}
+.sbtn:hover svg{color:#fff}
+.sbtn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+@media (max-width:860px){
+  .slide{grid-template-columns:1fr;align-content:center;gap:10px;padding:76px max(16px,env(safe-area-inset-right,0px)) 92px max(16px,env(safe-area-inset-left,0px))}
+  .stage{height:46vh}
+  .navbtn{display:none}
+  .disc{width:62px;height:62px;font-size:26px}
+  .cover-art{opacity:.25;width:80vw;right:-20%}
+  .sum-grid{grid-template-columns:1fr;gap:14px}
+  .sbtn{padding:8px 10px;font-size:13px}
+  .sum{overflow:auto;align-content:start}
+  .card .tx{white-space:normal}
+  .kws{display:none}
+  .rail{gap:8px}
+  .cap{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+
+<div class="app" id="app">
+  <div class="grid-bg" id="grid"></div>
+  <div class="spot" id="spot"></div>
+
+  <div class="slidebar" id="slidebar"></div>
+  <header class="top">
+    <div class="logo"><svg class="peri-logo" viewBox="0 0 85.04 44.03" role="img" aria-label="PERI"></svg><small>Negotiation Playbook</small></div>
+    <div class="ctrl">
+      <button class="cbtn" id="btnPlay" aria-label="일시정지">❚❚</button>
+      <button class="cbtn" id="btnMute" aria-label="배경음악 끄기" aria-pressed="false">♪</button>
+      <button class="cbtn" id="btnCC" aria-label="자막" aria-pressed="false" style="font:700 11px var(--font)">CC</button>
+      <div class="counter" style="margin-left:10px"><b id="cur">01</b> / <span id="tot">16</span></div>
+    </div>
+  </header>
+  <div class="caption" id="caption"></div>
+
+  <div class="gate" id="gate">
+    <div class="gate-in">
+      <svg class="peri-logo cover-logo" viewBox="0 0 85.04 44.03" role="img" aria-label="PERI"></svg>
+      <div class="gate-t">정산 협상 스킬 14</div>
+      <button class="playbig" id="btnStart" aria-label="나레이션과 함께 재생">▶</button>
+      <div class="gate-s">나레이션 · 배경음악과 함께 자동 재생됩니다 · 약 4분</div>
+      <a class="gate-s" href="peri-negotiation-skills.mp4" download style="color:var(--red);font-weight:500">▼ MP4 영상 다운로드 (720p · 7MB)</a>
+    </div>
+  </div>
+
+  <button class="navbtn prev" id="prev" aria-label="이전 슬라이드">‹</button>
+  <button class="navbtn next" id="next" aria-label="다음 슬라이드">›</button>
+
+  <main class="slides" id="slides">
+
+    <!-- 0 COVER -->
+    <section class="slide cover" data-phase="0" data-name="표지">
+      <div class="copy" style="max-width:720px">
+        <svg class="peri-logo cover-logo in" style="--i:0" viewBox="0 0 85.04 44.03" role="img" aria-label="PERI"></svg>
+        <div class="eyebrow in" style="--i:0">Settlement · Material Loss</div>
+        <h1 class="in" style="--i:1">정산 <em>협상</em><br>스킬 14</h1>
+        <div class="en in" style="--i:2">공사 정산 · 자재 손망실 협상의 단계별 플레이북</div>
+        <div class="flow3 in" style="--i:3">
+          <button class="st" data-go="1"><svg class="ic" data-i="shield"></svg>준비</button><span class="ar"></span>
+          <button class="st" data-go="5"><svg class="ic" data-i="handshake"></svg>진행</button><span class="ar"></span>
+          <button class="st" data-go="11"><svg class="ic" data-i="flag"></svg>마무리</button>
+        </div>
+        <div class="hint in" style="--i:4">자동 재생 중 · <kbd>P</kbd> 일시정지 · <kbd>←</kbd><kbd>→</kbd> 이동 · 마우스를 움직여 보세요</div>
+      </div>
+      <div class="cover-art">
+        <div class="L" data-d="40" style="inset:0"><svg viewBox="0 0 400 400" style="width:100%;height:100%;overflow:visible">
+          <circle cx="200" cy="200" r="180" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="var(--line-2)" stroke-width="1.5" class="flow-dash"/>
+          <circle cx="200" cy="200" r="180" fill="none" stroke="var(--red)" stroke-width="3" pathLength="1" class="draw" style="--i:2"/>
+        </svg></div>
+        <div class="L" data-d="80" style="left:50%;top:50%;margin:-70px 0 0 -70px"><div class="disc hot pulse" style="width:140px;height:140px;font-size:64px"><svg class="ic" data-i="handshake"></svg></div></div>
+        <div class="L" data-d="120" style="left:2%;top:18%"><div class="disc pop" style="--i:3"><svg class="ic" data-i="doc"></svg></div></div>
+        <div class="L" data-d="-60" style="right:0;top:8%"><div class="disc pop" style="--i:4"><svg class="ic" data-i="coin"></svg></div></div>
+        <div class="L" data-d="100" style="right:6%;bottom:6%"><div class="disc pop" style="--i:5"><svg class="ic" data-i="box"></svg></div></div>
+        <div class="L" data-d="-90" style="left:10%;bottom:4%"><div class="disc pop" style="--i:6"><svg class="ic" data-i="scale"></svg></div></div>
+      </div>
+    </section>
+
+    <!-- ========== PHASE 1 · PREPARE ========== -->
+    <!-- 1 데이터 권위 -->
+    <section class="slide" data-phase="1" data-name="데이터 권위화">
+      <div class="bignum">01</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Prepare · 01</div>
+        <h2 class="t in" style="--i:1"><em>데이터</em>가<br>권위다</h2>
+        <div class="en in" style="--i:2">Authority of Data</div>
+        <div class="kws in" style="--i:3"><span class="kw">송장</span><span class="kw">출고 사진</span><span class="kw">BOM 단가</span><span class="kw hot">입증 책임</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="20" style="left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px">
+          <svg viewBox="0 0 320 320" class="line-svg"><circle cx="160" cy="160" r="140"/><circle class="r draw" cx="160" cy="160" r="140" pathLength="1" style="--i:1;transform:rotate(-90deg);transform-origin:center"/></svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+            <div class="big"><span data-count="0.4" data-dec="1">0.4</span>%</div>
+            <div class="unit">재고 오차율</div>
+            <div class="kw hot" style="font-size:11px;letter-spacing:2px">ASIA TOP</div>
+          </div>
+        </div>
+        <div class="L" data-d="70" style="left:4%;top:6%"><div class="chip pop" style="--i:2"><div class="disc"><svg class="ic" data-i="doc"></svg></div><div class="cap">송장 대조</div></div></div>
+        <div class="L" data-d="-50" style="right:4%;top:12%"><div class="chip pop" style="--i:3"><div class="disc"><svg class="ic" data-i="camera"></svg></div><div class="cap">출고 사진</div></div></div>
+        <div class="L" data-d="90" style="left:42%;bottom:-2%"><div class="chip pop" style="--i:4"><div class="disc"><svg class="ic" data-i="list"></svg></div><div class="cap">BOM 계약 단가</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 2 고객 세분화 -->
+    <section class="slide" data-phase="1" data-name="고객 세분화">
+      <div class="bignum">02</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Prepare · 02</div>
+        <h2 class="t in" style="--i:1">고객별<br><em>다른 잣대</em></h2>
+        <div class="en in" style="--i:2">Segmented Strategy</div>
+        <div class="kws in" style="--i:3"><span class="kw">충성도</span><span class="kw">거래 이력</span><span class="kw hot">할인 50–60%</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="20" style="inset:0"><svg class="line-svg" viewBox="0 0 600 440" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M150 220 H450" style="--i:2"/></svg></div>
+        <div class="L" data-d="40" style="left:50%;top:50%;transform:translate(-50%,-50%)"><div class="pop" style="--i:1;text-align:center;background:var(--bg);padding:6px 12px"><div class="mid">20<span style="font-size:.5em">Y</span></div><div class="unit">거래</div></div></div>
+        <div class="L" data-d="70" style="left:2%;top:18%;width:42%">
+          <div class="card in" style="--i:2;flex-direction:column;align-items:flex-start;gap:16px">
+            <div style="display:flex;align-items:center;gap:12px"><div class="disc hot" style="width:60px;height:60px;font-size:26px"><svg class="ic" data-i="crown"></svg></div><div class="tx">A 건설<span>로열 고객</span></div></div>
+            <div style="width:100%;height:6px;background:var(--line);position:relative"><div class="meter" style="position:absolute;inset:0 auto 0 0;width:85%;background:var(--red)"></div></div>
+            <div class="cap" style="text-align:left">→ <b>유연</b> 조건</div>
+          </div>
+        </div>
+        <div class="L" data-d="-60" style="right:2%;bottom:14%;width:42%">
+          <div class="card in" style="--i:3;flex-direction:column;align-items:flex-start;gap:16px">
+            <div style="display:flex;align-items:center;gap:12px"><div class="disc" style="width:60px;height:60px;font-size:26px"><svg class="ic" data-i="user"></svg></div><div class="tx">B 건설<span>저충성 고객</span></div></div>
+            <div style="width:100%;height:6px;background:var(--line);position:relative"><div style="position:absolute;inset:0 auto 0 0;width:30%;background:var(--fg-strong)"></div></div>
+            <div class="cap" style="text-align:left">→ <b>엄격</b> 가이드라인</div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 3 하이 앵커링 -->
+    <section class="slide" data-phase="1" data-name="하이 앵커링">
+      <div class="bignum">03</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Prepare · 03</div>
+        <h2 class="t in" style="--i:1">닻은<br><em>높게</em> 내린다</h2>
+        <div class="en in" style="--i:2">High Anchoring</div>
+        <div class="kws in" style="--i:3"><span class="kw">최초 청구액</span><span class="kw hot">MAX 제시</span><span class="kw">마지노선</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="30" style="left:6%;right:6%;bottom:8%;top:4%">
+          <div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-around;gap:20px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex:1">
+              <div class="mid" style="color:var(--red)"><span data-count="2.61" data-dec="2">2.61</span><span style="font-size:.5em">억</span></div>
+              <div class="grow" style="--h:300px;width:100%;max-width:120px;display:flex;flex-direction:column">
+                <div style="flex:166;background:var(--red);display:grid;place-items:center;color:#fff;font:700 12px var(--font)">연장 1.66</div>
+                <div style="flex:95;background:var(--red-deep);display:grid;place-items:center;color:#fff;font:700 12px var(--font)">손망실 0.95</div>
+              </div>
+              <div class="cap"><b>최초 청구</b></div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex:1">
+              <div class="mid" style="color:var(--muted)">?</div>
+              <div class="grow" style="--h:150px;width:100%;max-width:120px;background:var(--line-2)"></div>
+              <div class="cap">상대 요구</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex:1">
+              <div class="mid">✓</div>
+              <div class="grow" style="--h:220px;width:100%;max-width:120px;background:var(--fg-strong)"></div>
+              <div class="cap">타결 지점</div>
+            </div>
+          </div>
+        </div>
+        <div class="L" data-d="90" style="left:2%;top:0"><div class="disc hot float pop" style="--i:2;font-size:38px;width:92px;height:92px"><svg class="ic" data-i="anchor"></svg></div></div>
+      </div></div>
+    </section>
+
+    <!-- 4 살라미 -->
+    <section class="slide" data-phase="1" data-name="살라미 전술">
+      <div class="bignum">04</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Prepare · 04</div>
+        <h2 class="t in" style="--i:1">통으로 말고<br><em>잘게 쪼개라</em></h2>
+        <div class="en in" style="--i:2">Unbundling · Salami Tactic</div>
+        <div class="kws in" style="--i:3"><span class="kw">수리비</span><span class="kw">미싱(분실)</span><span class="kw">파손</span><span class="kw">임대 연장</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="30" style="left:0;right:0;top:50%;margin-top:-90px">
+          <div class="in" style="--i:2;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px"><span class="unit">총 손망실</span><span class="mid"><span data-count="3000">3,000</span><span style="font-size:.5em">만원</span></span></div>
+          <div class="slices in" id="salami" style="--i:3">
+            <div class="slc" style="flex:8;background:var(--fg-strong)"><small>수리 · 인건비</small>800만</div>
+            <div class="slc" style="flex:12;background:var(--red)"><small>분실 · 미싱</small>1,200만</div>
+            <div class="slc" style="flex:10;background:var(--red-deep)"><small>파손</small>1,000만</div>
+          </div>
+          <div class="cap in" style="--i:4;margin-top:16px;text-align:left;color:var(--muted)">마우스를 올려 쪼개 보세요</div>
+        </div>
+        <div class="L" data-d="100" style="right:4%;top:0"><div class="disc pop float" style="--i:4"><svg class="ic" data-i="knife"></svg></div></div>
+      </div></div>
+    </section>
+
+    <!-- ========== PHASE 2 · EXECUTE ========== -->
+    <!-- 5 대체 원가 -->
+    <section class="slide" data-phase="2" data-name="대체 원가">
+      <div class="bignum">05</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Execute · 05</div>
+        <h2 class="t in" style="--i:1">고재를 잃어도<br><em>신재</em>로 산다</h2>
+        <div class="en in" style="--i:2">Replacement Cost Framing</div>
+        <div class="kws in" style="--i:3"><span class="kw">고재</span><span class="kw">독일 수입</span><span class="kw hot">신재 단가</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="15" style="inset:0"><svg class="line-svg" viewBox="0 0 600 440" preserveAspectRatio="none"><path class="flow-dash" d="M110 220 H490" style="stroke:var(--red);stroke-width:2.5"/></svg></div>
+        <div class="L" data-d="60" style="left:0;top:50%;margin-top:-70px"><div class="chip pop" style="--i:1"><div class="disc" style="color:var(--muted);border-style:dashed"><svg class="ic" data-i="box"></svg></div><div class="cap">고재 손실</div></div></div>
+        <div class="L" data-d="110" style="left:50%;top:50%;margin:-100px 0 0 -60px"><div class="chip pop float" style="--i:2"><div class="disc" style="width:120px;height:120px;font-size:50px"><svg class="ic" data-i="ship"></svg></div><div class="cap"><b>DE</b> 수입</div></div></div>
+        <div class="L" data-d="60" style="right:0;top:50%;margin-top:-70px"><div class="chip pop" style="--i:3"><div class="disc hot"><svg class="ic" data-i="box"></svg></div><div class="cap">신재 보충</div></div></div>
+        <div class="L" data-d="-40" style="right:6%;bottom:2%"><div class="in" style="--i:4;text-align:right"><div class="big"><span data-count="100">100</span>%</div><div class="unit">vs 상대 제시 20%</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 6 구체 과실 -->
+    <section class="slide" data-phase="2" data-name="구체적 과실 적시">
+      <div class="bignum">06</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Execute · 06</div>
+        <h2 class="t in" style="--i:1">막연함 대신<br><em>장면</em>을 짚어라</h2>
+        <div class="en in" style="--i:2">Specific Fault Attribution</div>
+        <div class="kws in" style="--i:3"><span class="kw">현장 오사용</span><span class="kw hot">입증책임 전환</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="20" style="left:50%;top:50%;margin:-90px 0 0 -90px"><div class="disc hot pop pulse" style="--i:1;width:180px;height:180px;font-size:84px"><svg class="ic" data-i="target"></svg></div></div>
+        <div class="L" data-d="80" style="left:0;top:4%"><div class="card in" style="--i:2"><div class="ico"><svg class="ic" data-i="wheel"></svg></div><div class="tx">바퀴 미고정<span>→ 스핀들 휨</span></div></div></div>
+        <div class="L" data-d="-70" style="right:0;top:28%"><div class="card in" style="--i:3"><div class="ico"><svg class="ic" data-i="cut"></svg></div><div class="tx">자재 임의 절단<span>→ 동바리 높이 불일치</span></div></div></div>
+        <div class="L" data-d="60" style="left:6%;bottom:2%"><div class="card in" style="--i:4"><div class="ico"><svg class="ic" data-i="bolt"></svg></div><div class="tx">일괄 해체<span>→ 순서 무시 파손</span></div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 7 시스템 가치 -->
+    <section class="slide" data-phase="2" data-name="시스템 가치">
+      <div class="bignum">07</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Execute · 07</div>
+        <h2 class="t in" style="--i:1">비용보다 큰<br><em>얻은 가치</em></h2>
+        <div class="en in" style="--i:2">Value-Added Argument</div>
+        <div class="kws in" style="--i:3"><span class="kw hot">MD 시스템</span><span class="kw">공기 단축</span><span class="kw">인건비 절감</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="30" style="left:0;top:8%;width:46%"><div class="card in" style="--i:1;flex-direction:column;align-items:flex-start">
+          <div class="ico" style="font-size:40px"><svg class="ic" data-i="clock"></svg></div>
+          <div class="big" style="font-size:72px"><span data-count="14">14</span><span style="font-size:.4em;color:var(--fg-strong)">개월</span></div>
+          <div class="unit">약속 공기</div>
+        </div></div>
+        <div class="L" data-d="-50" style="right:0;top:22%;width:46%"><div class="card in" style="--i:2;flex-direction:column;align-items:flex-start">
+          <div class="ico" style="font-size:40px"><svg class="ic" data-i="people"></svg></div>
+          <div style="display:flex;align-items:center;gap:10px"><div class="mid">인건비</div><div style="font-size:44px;color:var(--red)"><svg class="ic" data-i="down"></svg></div></div>
+          <div class="unit">타사 동바리 대비</div>
+        </div></div>
+        <div class="L" data-d="80" style="left:28%;bottom:0"><div class="chip pop" style="--i:3"><div class="disc hot" style="width:100px;height:100px;font-size:44px"><svg class="ic" data-i="frame"></svg></div><div class="cap"><b>PERI MD</b></div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 8 선택적 양보 -->
+    <section class="slide" data-phase="2" data-name="선택적 양보">
+      <div class="bignum">08</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Execute · 08</div>
+        <h2 class="t in" style="--i:1">작은 것을 주고<br><em>큰 것</em>을 지킨다</h2>
+        <div class="en in" style="--i:2">Strategic Concession · Reciprocity</div>
+        <div class="kws in" style="--i:3"><span class="kw">수리비 면제</span><span class="kw">무상 지원 이력</span><span class="kw hot">기브 앤 테이크</span></div>
+      </div>
+      <div class="stage" id="scaleStage"><div class="tilt">
+        <div class="L" data-d="20" style="inset:0">
+          <svg viewBox="0 0 600 440" style="width:100%;height:100%;overflow:visible">
+            <path d="M300 120 V380 M240 380 H360" stroke="var(--fg-strong)" stroke-width="4" fill="none"/>
+            <circle cx="300" cy="120" r="10" fill="var(--red)"/>
+            <g class="beam" id="beam" style="transform:rotate(12deg);transform-box:view-box;transform-origin:300px 120px">
+              <line x1="90" y1="120" x2="510" y2="120" stroke="var(--fg-strong)" stroke-width="4"/>
+              <g><line x1="90" y1="120" x2="90" y2="200" stroke="var(--line-2)" stroke-width="2"/>
+                 <path d="M30 200 H150 L130 225 H50 Z" fill="var(--line-2)"/>
+                 <text x="90" y="262" text-anchor="middle" font-family="Roboto,Noto Sans KR" font-weight="900" font-size="30" fill="var(--fg-strong)">800만</text>
+                 <text x="90" y="286" text-anchor="middle" font-family="Roboto" font-weight="600" font-size="12" letter-spacing="2" fill="var(--muted)">GIVE · 수리비</text></g>
+              <g><line x1="510" y1="120" x2="510" y2="200" stroke="var(--red)" stroke-width="2"/>
+                 <path d="M450 200 H570 L550 225 H470 Z" fill="var(--red)"/>
+                 <text x="510" y="262" text-anchor="middle" font-family="Roboto,Noto Sans KR" font-weight="900" font-size="30" fill="var(--red)">2,200만</text>
+                 <text x="510" y="286" text-anchor="middle" font-family="Roboto" font-weight="600" font-size="12" letter-spacing="2" fill="var(--muted)">KEEP · 손망실</text></g>
+            </g>
+          </svg>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 9 제3자 해결 -->
+    <section class="slide" data-phase="2" data-name="제3자 해결">
+      <div class="bignum">09</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Execute · 09</div>
+        <h2 class="t in" style="--i:1">깎지 말고<br><em>다른 곳</em>에서 받게</h2>
+        <div class="en in" style="--i:2">Third-Party Solution</div>
+        <div class="kws in" style="--i:3"><span class="kw">재해 보험</span><span class="kw">원청 설계 변경</span><span class="kw hot">타겟 전환</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="15" style="inset:0"><svg class="line-svg" viewBox="0 0 600 440" preserveAspectRatio="none">
+          <path class="r draw" pathLength="1" d="M160 220 C300 220 320 90 450 90" style="--i:2"/>
+          <path class="r draw" pathLength="1" d="M160 220 C300 220 320 350 450 350" style="--i:3"/>
+          <path class="dash" d="M160 220 H300"/>
+        </svg></div>
+        <div class="L" data-d="50" style="left:2%;top:50%;margin-top:-70px"><div class="chip pop" style="--i:1"><div class="disc" style="width:110px;height:110px;font-size:46px"><svg class="ic" data-i="coin"></svg></div><div class="cap">정산금</div></div></div>
+        <div class="L" data-d="100" style="right:2%;top:2%"><div class="chip pop" style="--i:3"><div class="disc hot"><svg class="ic" data-i="umbrella"></svg></div><div class="cap"><b>현장 보험</b></div></div></div>
+        <div class="L" data-d="-80" style="right:2%;bottom:2%"><div class="chip pop" style="--i:4"><div class="disc hot"><svg class="ic" data-i="building"></svg></div><div class="cap"><b>원청</b> 설계 변경</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 10 심리 전술 -->
+    <section class="slide" data-phase="2" data-name="심리 전술">
+      <div class="bignum">10</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Execute · 10</div>
+        <h2 class="t in" style="--i:1">시스템을 <em>방패</em>로,<br>침묵을 <em>무기</em>로</h2>
+        <div class="en in" style="--i:2">Limited Authority · Silence · Good/Bad Cop</div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="60" style="left:0;top:6%;width:31%"><div class="card in" style="--i:1;flex-direction:column;gap:12px;text-align:center;align-items:center;padding:26px 12px">
+          <div class="ico" style="font-size:44px"><svg class="ic" data-i="lock"></svg></div>
+          <div class="mid" style="color:var(--red)"><span data-count="50">50</span>%</div>
+          <div class="tx" style="white-space:normal">상급자 권한<span>최대 감액 한계</span></div>
+        </div></div>
+        <div class="L" data-d="-40" style="left:34.5%;top:26%;width:31%"><div class="card in" style="--i:2;flex-direction:column;gap:12px;text-align:center;align-items:center;padding:26px 12px">
+          <div style="position:relative;width:70px;height:70px">
+            <svg viewBox="0 0 70 70" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="35" cy="35" r="31" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="35" cy="35" r="31" fill="none" stroke="var(--red)" stroke-width="4" pathLength="1" stroke-dasharray="1" class="silence"/></svg>
+            <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:var(--red)"><svg class="ic" data-i="mute"></svg></div>
+          </div>
+          <div class="mid">5–10<span style="font-size:.5em">초</span></div>
+          <div class="tx" style="white-space:normal">전략적 침묵<span>즉시 반박 금지</span></div>
+        </div></div>
+        <div class="L" data-d="90" style="right:0;top:2%;width:31%"><div class="card in" style="--i:3;flex-direction:column;gap:12px;text-align:center;align-items:center;padding:26px 12px">
+          <div class="ico" style="font-size:44px"><svg class="ic" data-i="mask"></svg></div>
+          <div class="mid">G/B</div>
+          <div class="tx" style="white-space:normal">굿캅·배드캅<span>회사 룰 · 본사 감사</span></div>
+        </div></div>
+      </div></div>
+    </section>
+
+    <!-- ========== PHASE 3 · CLOSE ========== -->
+    <!-- 11 패키징 -->
+    <section class="slide" data-phase="3" data-name="패키징 · 바이백">
+      <div class="bignum">11</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Close · 11</div>
+        <h2 class="t in" style="--i:1">현금 대신<br><em>미래</em>와 묶는다</h2>
+        <div class="en in" style="--i:2">Packaging &amp; Trade-off</div>
+        <div class="kws in" style="--i:3"><span class="kw hot">바이백</span><span class="kw">차기 현장</span><span class="kw">지급 기일 단축</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="15" style="inset:0"><svg class="line-svg" viewBox="0 0 600 440" preserveAspectRatio="none">
+          <line x1="300" y1="220" x2="110" y2="80" class="flow-dash" style="stroke:var(--red)"/>
+          <line x1="300" y1="220" x2="490" y2="80" class="flow-dash" style="stroke:var(--red)"/>
+          <line x1="300" y1="220" x2="300" y2="390" class="flow-dash" style="stroke:var(--red)"/>
+        </svg></div>
+        <div class="L" data-d="40" style="left:50%;top:50%;margin:-60px 0 0 -60px"><div class="disc hot pop pulse" style="--i:1;width:120px;height:120px;font-size:54px"><svg class="ic" data-i="box"></svg></div></div>
+        <div class="L" data-d="100" style="left:4%;top:0"><div class="chip pop" style="--i:2"><div class="disc"><svg class="ic" data-i="loop"></svg></div><div class="cap"><b>바이백</b></div></div></div>
+        <div class="L" data-d="-80" style="right:4%;top:0"><div class="chip pop" style="--i:3"><div class="disc"><svg class="ic" data-i="crane"></svg></div><div class="cap">차기 현장 <b>RCS·ICS</b></div></div></div>
+        <div class="L" data-d="70" style="left:50%;bottom:-4%;margin-left:-60px;width:120px"><div class="chip pop" style="--i:4"><div class="disc"><svg class="ic" data-i="bolt"></svg></div><div class="cap">지급 기일 <b>단축</b></div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 12 선제 방어 -->
+    <section class="slide" data-phase="3" data-name="계약 선제 방어">
+      <div class="bignum">12</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Close · 12</div>
+        <h2 class="t in" style="--i:1">이미 준 것을<br><em>먼저</em> 말한다</h2>
+        <div class="en in" style="--i:2">Pre-emptive Defense</div>
+        <div class="kws in" style="--i:3"><span class="kw hot">±1개월</span><span class="kw">고재 품셈</span><span class="kw">최종 감액율</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="30" style="left:0;right:0;top:6%">
+          <div class="in" style="--i:1;position:relative;height:110px">
+            <div style="position:absolute;left:0;right:0;top:54px;height:2px;background:var(--line-2)"></div>
+            <div style="position:absolute;left:30%;width:40%;top:30px;height:50px;border:2.5px solid var(--red);border-bottom:0;background:var(--red-soft)"></div>
+            <div style="position:absolute;left:30%;width:40%;top:0;text-align:center;font:900 22px var(--font);color:var(--red)">± 1개월 무정산</div>
+            <div style="position:absolute;left:calc(50% - 7px);top:47px;width:14px;height:14px;border-radius:50%;background:var(--fg-strong)"></div>
+            <div class="unit" style="position:absolute;left:50%;top:76px;transform:translateX(-50%)">계약 종료</div>
+          </div>
+        </div>
+        <div class="L" data-d="80" style="left:0;bottom:4%;width:31%"><div class="card in" style="--i:2;flex-direction:column;align-items:flex-start;gap:6px"><div class="unit">1개월 공제</div><div class="mid"><span data-count="8300">8,300</span><span style="font-size:.45em">만</span></div></div></div>
+        <div class="L" data-d="-40" style="left:34.5%;bottom:14%;width:31%"><div class="card in" style="--i:3;flex-direction:column;align-items:flex-start;gap:6px"><div class="unit">고재 품셈</div><div class="mid" style="color:var(--red)"><span data-count="35">35</span>%</div></div></div>
+        <div class="L" data-d="60" style="right:0;bottom:0;width:31%"><div class="card in" style="--i:4;flex-direction:column;align-items:flex-start;gap:6px"><div class="unit">최종 타결</div><div class="mid">50–60%</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 13 니블링 -->
+    <section class="slide" data-phase="3" data-name="니블링">
+      <div class="bignum">13</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Close · 13</div>
+        <h2 class="t in" style="--i:1">합의 직후,<br><em>한 입 더</em></h2>
+        <div class="en in" style="--i:2">Nibbling Tactic</div>
+        <div class="kws in" style="--i:3"><span class="kw">소모품비</span><span class="kw">운송비</span><span class="kw hot">부가 조건</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="25" style="left:6%;right:20%;top:50%;margin-top:-80px"><div class="in" style="--i:1;height:160px;background:var(--fg-strong);display:flex;align-items:flex-end;padding:20px;color:var(--bg)"><div><div class="unit" style="color:inherit;opacity:.7">합의 완료</div><div class="mid" style="color:inherit">주요 정산안 ✓</div></div></div></div>
+        <div class="L" data-d="110" style="right:2%;top:50%;margin-top:-80px" id="nib"><div class="nibble" style="width:150px;height:160px;background:var(--red);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;gap:6px;box-shadow:var(--shadow)">
+          <div style="font-size:30px"><svg class="ic" data-i="plus"></svg></div>
+          <div style="font:900 34px/1 var(--font)">50만</div><div style="font:500 11px var(--font);letter-spacing:2px">소모품비</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 14 데드라인 -->
+    <section class="slide" data-phase="3" data-name="데드라인">
+      <div class="bignum">14</div>
+      <div class="copy">
+        <div class="eyebrow in" style="--i:0">Close · 14</div>
+        <h2 class="t in" style="--i:1"><em>시한</em>이<br>결정을 만든다</h2>
+        <div class="en in" style="--i:2">Time Pressure &amp; Closing</div>
+        <div class="kws in" style="--i:3"><span class="kw hot">당월 말 마감</span><span class="kw">계산서 발행</span><span class="kw">연체 이자</span></div>
+      </div>
+      <div class="stage"><div class="tilt">
+        <div class="L" data-d="30" style="left:4%;top:4%;width:56%"><div class="in" style="--i:1;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="unit">이번 달</span><span style="font-size:22px;color:var(--red)"><svg class="ic" data-i="cal"></svg></span></div>
+          <div class="cal" id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div>
+        </div></div>
+        <div class="L" data-d="-60" style="right:2%;top:10%"><div class="chip pop" style="--i:2"><div class="disc hot pulse"><svg class="ic" data-i="doc"></svg></div><div class="cap"><b>계산서</b> 발행</div></div></div>
+        <div class="L" data-d="90" style="right:6%;bottom:6%"><div class="chip pop" style="--i:3"><div class="disc"><svg class="ic" data-i="percent"></svg></div><div class="cap">연체 이자</div></div></div>
+        <div class="L" data-d="50" style="left:28%;bottom:0"><div class="chip pop" style="--i:4"><div class="disc"><svg class="ic" data-i="gavel"></svg></div><div class="cap">법적 이관</div></div></div>
+      </div></div>
+    </section>
+
+    <!-- 15 SUMMARY -->
+    <section class="slide sum" data-phase="3" data-name="한눈에 보기">
+      <div class="copy" style="gap:28px">
+        <div>
+          <div class="eyebrow in" style="--i:0">Playbook Map</div>
+          <h2 class="t in" style="--i:1;margin-top:14px">준비 → 진행 → <em>마무리</em></h2>
+        </div>
+        <div class="sum-grid" id="sumGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="rail" id="rail" aria-label="슬라이드 진행"></nav>
+</div>
+
+<script>
+(()=>{
+const ICONS={
+ handshake:'<path d="M2 11l4-5 3 1.5"/><path d="M22 11l-4-5-5 2-3 3a1.5 1.5 0 002 2l2-1.5 4 4"/><path d="M6 6l-4 5 5 5 1.5-1.5M8 17l1.5 1.5a1.4 1.4 0 002-2M11 19l.5.5a1.4 1.4 0 002-2M13.5 17.5a1.4 1.4 0 002-2L18 16l4-5"/>',
+ shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ flag:'<path d="M5 21V3"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+ doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M9 13h7M9 17h5"/>',
+ camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+ list:'<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+ crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+ anchor:'<circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M7 11h10M4 13c0 4.4 3.6 8 8 8s8-3.6 8-8"/>',
+ knife:'<path d="M3 21L14 10l3 3L6 21z"/><path d="M14 10l5-5c1.4-1.4 3 .1 2 1.5L17 13"/>',
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+ ship:'<path d="M3 14h18l-3 5H6z"/><path d="M6 14V9h12v5M12 9V4M12 4h4"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ wheel:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/>',
+ cut:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+ people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M16 4.5a3.5 3.5 0 010 7M18 13.5c2.4.9 4 3.3 4 6.5"/>',
+ down:'<path d="M12 4v16M5 13l7 7 7-7"/>',
+ frame:'<path d="M5 3v18M19 3v18M5 7h14M5 17h14M5 7l14 10M19 7L5 17"/>',
+ scale:'<path d="M12 3v18M7 21h10M4 7h16"/><path d="M4 7l-3 7a3 3 0 006 0zM20 7l-3 7a3 3 0 006 0z"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 000 4h2a2 2 0 010 4H9M12 6v2M12 16v2"/>',
+ umbrella:'<path d="M2 12a10 10 0 0120 0z"/><path d="M12 12v7a2 2 0 01-4 0"/>',
+ building:'<path d="M4 21V3h10v18M14 9h6v12M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M17 13h0M17 17h0"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/>',
+ mute:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
+ mask:'<path d="M2 5h9v6a4.5 4.5 0 01-9 0z"/><path d="M13 9h9v6a4.5 4.5 0 01-9 0z"/><path d="M5 9h.01M8 9h.01M16 13h.01M19 13h.01"/>',
+ loop:'<path d="M4 12a8 8 0 0114-5.3L20 9M20 12a8 8 0 01-14 5.3L4 15"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+ crane:'<path d="M7 21V4M7 4h14M7 4L3 8M17 4v6M3 21h9"/><rect x="15" y="10" width="4" height="3"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ percent:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+ gavel:'<path d="M14 3l7 7M10 7l7 7M12 5l-5 5 7 7 5-5M9 15l-6 6"/>'
+};
+const LOGO='<polygon fill="#FDC10F" points="78.5,44.03 0,44.03 0,6.56 6.54,0 6.54,37.47 85.04,37.47"/><g fill="#DD0F30"><path d="M24.71,12.52c0,2.44-1.8,3.12-2.82,3.14c-1.04,0.01-2.18,0-2.18,0V9.38c0,0,1.09,0.01,2.18,0.01C22.75,9.4,24.71,9.98,24.71,12.52 M30.28,9.85c-0.98-3.3-2.570-4.43-3.97-5.18c-1.41-0.74-4.17-1.37-6.62-1.37h-6.55v28.21h6.55l0-9.76c0,0,0.77,0,2.04-0.11c1.92-0.18,4.09-0.65,6.06-2.08c1.37-0.99,2.07-2.41,2.53-4.19C30.650,14.05,30.78,11.53,30.28,9.85"/><polygon points="32.75,3.3 46.92,3.3 46.92,8.94 39.51,8.94 39.51,14.8 46.92,14.8 46.92,20.23 39.51,20.23 39.51,26.09 46.92,26.09 46.92,31.51 32.75,31.51"/><path d="M61.7,12.52c0,2.44-1.79,3.12-2.81,3.14c-1.03,0.01-2.18,0-2.18,0V9.38c0,0,1.09,0.01,2.18,0.01C59.75,9.4,61.7,9.980,61.7,12.52 M67.3,15.39c0.33-1.33,0.47-3.84-0.03-5.52c-0.97-3.3-2.56-4.43-3.96-5.18c-1.4-0.74-4.17-1.38-6.61-1.38h-6.53v28.21h6.53v-9.76h0.54l5.55,9.76h7.18l-6.27-11.26c0,0,0.72-0.42,1.07-0.68C66.14,18.58,66.85,17.16,67.3,15.39"/><rect x="71.97" y="3.3" width="6.51" height="28.21"/></g>';
+document.querySelectorAll('svg.peri-logo').forEach(s=>s.innerHTML=LOGO);
+document.querySelectorAll('svg.ic[data-i]').forEach(s=>{s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICONS[s.dataset.i]||''});
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;
+document.getElementById('tot').textContent=String(N).padStart(2,'0');
+let cur=0,lock=false;
+
+/* rail */
+const PH=[['Intro',[0]],['Prepare',[1,2,3,4]],['Execute',[5,6,7,8,9,10]],['Close',[11,12,13,14,15]]];
+const rail=document.getElementById('rail');const ticks=[];
+PH.forEach(([name,ids],p)=>{
+  const ph=document.createElement('div');ph.className='phase';ph.style.setProperty('--n',ids.length);ph.dataset.p=p;
+  ph.innerHTML=`<span class="lbl">${name}</span><div class="ticks"></div>`;
+  ids.forEach(i=>{const b=document.createElement('button');b.className='tick';b.setAttribute('aria-label',slides[i].dataset.name);
+    b.innerHTML=`<span class="tip">${slides[i].dataset.name}</span>`;b.onclick=()=>go(i);ph.querySelector('.ticks').appendChild(b);ticks[i]=b});
+  rail.appendChild(ph);
+});
+
+/* summary */
+const SUM=[['Prepare',[[1,'shield'],[2,'crown'],[3,'anchor'],[4,'knife']]],['Execute',[[5,'ship'],[6,'target'],[7,'frame'],[8,'scale'],[9,'umbrella'],[10,'mute']]],['Close',[[11,'loop'],[12,'doc'],[13,'plus'],[14,'cal']]]];
+document.getElementById('sumGrid').innerHTML=SUM.map(([h,items],c)=>`<div class="sum-col in" style="--i:${c+2}"><h3>${h}</h3><div class="sum-items">${items.map(([i,ic])=>`<button class="sbtn" data-go="${i}">${icon(ic)}<span>${slides[i].dataset.name}</span></button>`).join('')}</div></div>`).join('');
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+
+/* calendar (current month, deadline = last day) */
+(()=>{const d=new Date(),y=d.getFullYear(),m=d.getMonth();const first=new Date(y,m,1).getDay();const last=new Date(y,m+1,0).getDate();
+ let h='';['S','M','T','W','T','F','S'].forEach(x=>h+=`<div style="font:600 10px var(--font);color:var(--muted);text-align:center">${x}</div>`);
+ for(let i=0;i<first;i++)h+='<div></div>';
+ for(let k=1;k<=last;k++){const end=k===last,today=k===d.getDate();
+  h+=`<div style="aspect-ratio:1;display:grid;place-items:center;font:${end?900:400} 12px var(--font);font-variant-numeric:tabular-nums;${end?'background:var(--red);color:#fff;border-radius:50%;':''}${today&&!end?'outline:1.5px solid var(--fg-strong);':''}color:${end?'#fff':'var(--fg)'}">${k}</div>`}
+ document.getElementById('cal').innerHTML=h;})();
+
+/* counters */
+function runCounters(s){s.querySelectorAll('[data-count]').forEach(el=>{
+  const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now(),dur=1300;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);const v=to*e;
+    el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString('ko-KR');if(k<1)requestAnimationFrame(step)};
+  el.textContent=dec?(0).toFixed(dec):'0';setTimeout(()=>requestAnimationFrame(step),350);
+});}
+/* grow bars */
+function grow(s,on){s.querySelectorAll('.grow').forEach((g,i)=>{g.style.transition=`height 1s cubic-bezier(.3,1.2,.5,1) ${300+i*150}ms`;g.style.height=on?getComputedStyle(g).getPropertyValue('--h'):'0px'})}
+/* silence ring */
+function silence(s,on){s.querySelectorAll('.silence').forEach(c=>{c.style.transition='none';c.style.strokeDashoffset=1;if(on){c.getBoundingClientRect();c.style.transition='stroke-dashoffset 7s linear .6s';c.style.strokeDashoffset=0}})}
+/* nibble */
+function nibble(s,on){const n=s.querySelector('.nibble');if(!n)return;n.style.transition='none';n.style.transform='translate(160px,-120px) rotate(18deg)';n.style.opacity=0;
+  if(on){n.getBoundingClientRect();n.style.transition='transform 1s cubic-bezier(.3,1.5,.5,1) .7s,opacity .4s .7s';n.style.transform='translate(-40px,0) rotate(0)';n.style.opacity=1}}
+/* salami auto split */
+function salami(s,on){const sl=s.querySelector('.slices');if(!sl)return;sl.classList.remove('split');if(on)setTimeout(()=>sl.classList.add('split'),1300)}
+
+function go(i){
+  if(i<0||i>=N||i===cur&&slides[cur].classList.contains('on'))return;
+  const prev=slides[cur];if(prev){prev.classList.remove('on');grow(prev,false);silence(prev,false);nibble(prev,false);salami(prev,false);}
+  slides.forEach(x=>{if(x!==slides[i]){grow(x,false);nibble(x,false)}});
+  cur=i;const s=slides[cur];s.classList.add('on');
+  runCounters(s);grow(s,true);silence(s,true);nibble(s,true);salami(s,true);
+  document.getElementById('cur').textContent=String(cur+1).padStart(2,'0');
+  ticks.forEach((t,k)=>{t.classList.toggle('on',k===cur);t.classList.toggle('done',k<cur)});
+  document.querySelectorAll('.phase').forEach(p=>p.classList.toggle('cur',PH[+p.dataset.p][1].includes(cur)));
+  document.getElementById('prev').disabled=cur===0;document.getElementById('next').disabled=cur===N-1;
+  try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}
+  onSlide(cur);
+}
+
+/* ---------- narration + BGM autoplay ---------- */
+const NARR=["공사 정산과 자재 손망실 협상. 결과는 테이블에 앉기 전에 이미 절반이 정해집니다. 준비, 진행, 마무리. 열네 가지 협상 스킬을 순서대로 살펴보겠습니다.","첫 번째, 데이터의 권위화입니다. 우리 공장의 재고 오차율은 0.4%, 아시아 최고 수준입니다. 송장, 출고 사진, 계약 단가를 미리 맞춰 두면, 수량에 대한 의심은 시작부터 힘을 잃습니다.","두 번째, 고객 세분화입니다. 같은 20년 거래라도 충성도는 다릅니다. 로열 고객에게는 유연하게, 충성도가 낮은 고객에게는 명확한 가이드라인으로 대응합니다.","세 번째, 하이 앵커링입니다. 첫 청구는 받을 수 있는 최대치로 제시합니다. 임대 연장 1억 6,600만 원과 손망실 9,500만 원, 합계 2억 6,100만 원. 높은 기준점이 타결 지점을 끌어올립니다.","네 번째, 살라미 전술입니다. 3,000만 원을 한 덩어리로 청구하지 말고, 수리비, 분실, 파손으로 나누어 올립니다. 항목이 작아질수록 상대는 거절하기 어려워집니다.","이제 진행 단계입니다. 다섯 번째, 대체 원가 논리입니다. 잃어버린 것이 고재라도, 우리는 독일에서 신재를 다시 수입해야 합니다. 감가상각이 아니라 실제 복구 비용으로 이야기합니다.","여섯 번째, 구체적인 과실을 짚는 것입니다. 바퀴를 고정하지 않고 당겨 스핀들이 휘었고, 자재를 임의로 절단했습니다. 막연한 주장 대신 장면을 제시하면, 입증 책임은 상대에게 넘어갑니다.","일곱 번째, 시스템이 만든 가치를 상기시킵니다. PERI MD 시스템 덕분에 공기를 지키고 인건비를 줄였습니다. 정산 비용보다 얻은 이익이 더 크다는 사실을 보여줍니다.","여덟 번째, 선택적 양보입니다. 수리비 800만 원은 과감하게 내려놓고, 손망실 2,200만 원은 지킵니다. 작은 것을 주고, 큰 것을 지키는 기브 앤 테이크입니다.","아홉 번째, 제3자 해결입니다. 금액을 깎아주는 대신, 현장 보험이나 원청의 설계 변경으로 보전받을 길을 안내합니다. 협상의 타깃을 바깥으로 돌리는 것입니다.","열 번째, 심리 전술입니다. 회사 규정과 상급자 승인을 방패로 삼아 50% 선을 지킵니다. 무리한 제안에는 5초에서 10초간 침묵합니다. 침묵이 가장 강한 답이 될 때가 있습니다.","마무리 단계입니다. 열한 번째, 패키징입니다. 당장 현금이 어렵다면 바이백, 차기 현장 자재 투입, 지급 기일 단축과 묶어 서로가 받아들일 수 있는 안을 만듭니다.","열두 번째, 계약 조건의 선제적 방어입니다. ±1개월 무정산 조항으로 이미 8,300만 원을 양보했다는 사실을 먼저 말합니다. 고재 품셈 35%, 최종 타결은 50~60% 선입니다.","열세 번째, 니블링입니다. 큰 합의가 끝난 직후, 소모품비 50만 원 같은 작은 항목을 하나 더 얹어 마무리합니다.","열네 번째, 데드라인입니다. 이번 달 말까지 계산서를 발행해야 이 조건이 유지됩니다. 기한을 넘기면 연체 이자와 법적 절차가 뒤따른다는 점을 분명히 합니다.","준비로 주도권을 잡고, 진행에서 논리로 지키고, 마무리에서 시한으로 닫습니다. 데이터로 말하고, 관계는 지키는 협상. 그것이 PERI의 정산 협상입니다."];
+const narr=new Audio();narr.preload='auto';
+const bgm=new Audio('bgm.mp3');bgm.loop=true;bgm.volume=0;
+let started=false,playing=false,advT=null,muted=false,cc=false,ending=false;
+const $=id=>document.getElementById(id);
+const capEl=$('caption'),btnPlay=$('btnPlay'),bar=$('slidebar');
+const HOLD=1500;
+function advance(){clearTimeout(advT);advT=setTimeout(()=>{if(!playing)return;if(cur<N-1)go(cur+1);else finish()},HOLD)}
+function onSlide(i){
+  clearTimeout(advT);capEl.textContent=cc?NARR[i]:'';
+  if(!started)return;
+  narr.pause();narr.src=`n${String(i).padStart(2,'0')}.mp3`;
+  if(playing)narr.play().catch(()=>{advT=setTimeout(()=>playing&&go(Math.min(cur+1,N-1)),9000)});
+}
+narr.addEventListener('ended',()=>{if(playing)advance()});
+narr.addEventListener('error',()=>{if(playing){clearTimeout(advT);advT=setTimeout(()=>{if(cur<N-1)go(cur+1);else finish()},9000)}});
+function setPlaying(p){
+  playing=p;btnPlay.textContent=p?'❚❚':'▶';btnPlay.setAttribute('aria-label',p?'일시정지':'재생');
+  if(p){ending=false;bgm.play().catch(()=>{});if(narr.ended)advance();else narr.play().catch(()=>{})}
+  else{clearTimeout(advT);narr.pause();bgm.pause()}
+}
+function finish(){ending=true;playing=false;btnPlay.textContent='↻';btnPlay.setAttribute('aria-label','처음부터 다시 재생');setTimeout(()=>{if(ending)bgm.pause()},4000)}
+$('btnStart').onclick=()=>{started=true;$('gate').classList.add('gone');bgm.currentTime=0;playing=true;bgm.play().catch(()=>{});go(0);if(cur===0)onSlide(0);btnPlay.textContent='❚❚'};
+btnPlay.onclick=()=>{if(!started)return $('btnStart').click();if(ending){ending=false;bgm.currentTime=0;playing=true;btnPlay.textContent='❚❚';bgm.play().catch(()=>{});go(0);return}setPlaying(!playing)};
+$('btnMute').onclick=e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);e.currentTarget.setAttribute('aria-label',muted?'배경음악 켜기':'배경음악 끄기')};
+$('btnCC').onclick=e=>{cc=!cc;e.currentTarget.setAttribute('aria-pressed',cc);capEl.textContent=cc?NARR[cur]:''};
+function audioTick(){
+  const target=muted||!playing&&!ending?0:ending?0:(narr.paused?.24:.1);
+  bgm.volume=Math.max(0,Math.min(1,bgm.volume+(target-bgm.volume)*(ending?.02:.06)));
+  bar.style.width=started&&narr.duration?((narr.currentTime/narr.duration)*100)+'%':'0';
+}
+const step=d=>{if(lock||!started)return;lock=true;go(cur+d);setTimeout(()=>lock=false,650)};
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(!started){if(e.key==='Enter'||e.key===' '){e.preventDefault();$('btnStart').click()}return}if(e.key==='p'||e.key==='P'){btnPlay.click();return}if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key==='Home')go(0);if(e.key==='End')go(N-1)});
+let wAcc=0;addEventListener('wheel',e=>{if(slides[cur].classList.contains('sum')&&innerWidth<860)return;wAcc+=e.deltaY+e.deltaX;if(Math.abs(wAcc)>60){step(wAcc>0?1:-1);wAcc=0}},{passive:true});
+let tx=null,ty=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);tx=null},{passive:true});
+
+/* mouse-reactive parallax / tilt / spotlight */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mx=0,my=0,sx=0,sy=0,px=innerWidth/2,py=innerHeight/2,cx=px,cy=py;
+let lastMove=-1e9;
+addEventListener('pointermove',e=>{lastMove=performance.now();px=e.clientX;py=e.clientY;mx=(e.clientX/innerWidth)*2-1;my=(e.clientY/innerHeight)*2-1});
+const spot=document.getElementById('spot'),grid=document.getElementById('grid');
+const beam=document.getElementById('beam');
+setInterval(()=>{if(reduce)audioTick()},100);
+function frame(now){
+  audioTick();
+  if(now-lastMove>2500){ /* idle: camera drifts on its own so the deck keeps moving like a motion graphic */
+    mx=Math.sin(now/2600)*.7;my=Math.cos(now/3400)*.5;
+    px=innerWidth*(.5+mx*.32);py=innerHeight*(.5+my*.3);
+  }
+  sx+=(mx-sx)*.08;sy+=(my-sy)*.08;cx+=(px-cx)*.15;cy+=(py-cy)*.15;
+  spot.style.transform=`translate(${cx-280}px,${cy-280}px)`;
+  grid.style.transform=`translate(${sx*-14}px,${sy*-14}px)`;
+  const s=slides[cur];
+  s.querySelectorAll('.L').forEach(l=>{const d=+l.dataset.d||0;l.style.transform=`translate3d(${sx*d*.35}px,${sy*d*.35}px,0)`});
+  const t=s.querySelector('.tilt');if(t)t.style.transform=`rotateY(${sx*8}deg) rotateX(${-sy*6}deg)`;
+  const bn=s.querySelector('.bignum');if(bn)bn.style.transform=`translate(${sx*-30}px,${sy*-20}px)`;
+  if(beam&&s.contains(beam))beam.style.transform=`rotate(${12+sx*6}deg)`;
+  if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* magnetic discs */
+document.querySelectorAll('.chip').forEach(c=>{const d=c.querySelector('.disc');if(!d)return;
+  c.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();d.style.translate=`${(e.clientX-r.left-r.width/2)*.25}px ${(e.clientY-r.top-r.height/2)*.25}px`});
+  c.addEventListener('pointerleave',()=>d.style.translate='0 0');});
+
+const h=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);
+cur=-1;go(h>=1&&h<=N?h-1:0);
+})();
+</script>
+
+</html>
